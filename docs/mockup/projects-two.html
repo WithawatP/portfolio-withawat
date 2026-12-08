@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: Featured projects (two projects, one device panel)</title>
+<!--
+  Mockup for review, not production code. Featured project section redesigned for two projects
+  (manydokk first, then Atelier De Flora), one device panel, a looping clip in the screen instead of the Swiper.
+  Tokens are the values of src/index.css (light under :root, dark under [data-theme="dark"]).
+  Open with ?theme=dark for the dark theme. ?shot hides the review bar and the notes (screenshots).
+  ?project=atelier and ?view=test open those states. Fonts load from ../../public/fonts, so open it from the repo.
+  Copy in [brackets] is a placeholder for the owner. The manydokk copy is the owner's draft, not yet reviewed.
+-->
+<style>
+@font-face{font-family:Manrope;src:url(../../public/fonts/manrope-latin-variable.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:Michroma;src:url(../../public/fonts/michroma-latin-400.woff2) format('woff2');font-weight:400;font-display:swap}
+
+:root{
+  --ground:#DADADA;--screen:#E9E9E9;--ink:#2A2A2A;--ink-2:#3E3E3E;--body:#4F4A4C;--muted:#555055;--label:#4E4E4E;
+  --faint:#A3A3A3;--switch-off:#555555;--key-pressed:#5E5E5E;--knob:#C9C9C9;--accent:#651C32;--on-accent:#FFFFFF;
+  --sh-key:6px 6px 12px #B6B6B6,-6px -6px 12px #FBFBFB;
+  --sh-key-pressed:0 0 0 #B6B6B6,0 0 0 #FBFBFB,inset 4px 4px 12px #B6B6B6,inset -4px -4px 12px #FBFBFB;
+  --sh-device:14px 14px 32px #B0B0B0,-12px -12px 28px #FBFBFB;
+  --sh-device-lg:20px 20px 48px #B0B0B0,-18px -18px 44px #FBFBFB;
+  --sh-well:inset 4px 4px 9px #B6B6B6,inset -4px -4px 9px #F7F7F7;
+  --sh-screen:inset 7px 7px 15px #B3B3B3,inset -7px -7px 15px #F8F8F8;
+  --sh-track:inset 7px 7px 14px #A6A6A6,inset -7px -7px 14px #F6F6F6;
+  --sh-knob:5px 5px 12px #9C9C9C,-4px -4px 10px #EFEFEF,inset 2px 2px 3px rgba(255,255,255,.5);
+  --led-glow:0 0 7px 2px rgba(101,28,50,.6);
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#2B2B2B;--screen:#222222;--ink:#E6E6E6;--ink-2:#CFCFCF;--body:#BDB8BA;--muted:#ABA6A9;--label:#B3B3B3;
+  --faint:#5A5A5A;--switch-off:#A3A3A3;--key-pressed:#9E9E9E;--knob:#353535;--accent:#8C2A47;
+  --sh-key:6px 6px 12px #1C1C1C,-6px -6px 12px #393939;
+  --sh-key-pressed:0 0 0 #1C1C1C,0 0 0 #393939,inset 4px 4px 12px #1C1C1C,inset -4px -4px 12px #393939;
+  --sh-device:14px 14px 32px #1A1A1A,-12px -12px 28px #383838;
+  --sh-device-lg:20px 20px 48px #191919,-18px -18px 44px #383838;
+  --sh-well:inset 4px 4px 9px #1C1C1C,inset -4px -4px 9px #373737;
+  --sh-screen:inset 7px 7px 15px #1A1A1A,inset -7px -7px 15px #383838;
+  --sh-track:inset 7px 7px 14px #161616,inset -7px -7px 14px #3A3A3A;
+  --sh-knob:5px 5px 12px #151515,-4px -4px 10px #3D3D3D,inset 2px 2px 3px rgba(255,255,255,.07);
+  --led-glow:0 0 8px 2px rgba(196,58,98,.55);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ground);color:var(--ink);font-family:Manrope,system-ui,sans-serif}
+h2,h3,p,dl,dd,ul{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.featured{padding:96px 0;display:flex;flex-direction:column;gap:28px}
+
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--label)}
+.small-label{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--label)}
+
+/* Heading block: section eyebrow, channel keys, then the selected project's heading. */
+.feat-top{display:flex;flex-direction:column;gap:16px}
+.channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chan{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:0;padding:14px 12px;border-radius:10px;
+  border:1px solid var(--ground);background:var(--ground);box-shadow:var(--sh-key);color:var(--switch-off);
+  font-size:15px;font-weight:600;white-space:nowrap;transition:all .3s}
+.chan[aria-checked="true"]{box-shadow:var(--sh-key-pressed);color:var(--ink);cursor:default}
+.chan:not([aria-checked="true"]):active{box-shadow:var(--sh-key-pressed);color:var(--key-pressed)}
+.led{width:8px;height:8px;flex-shrink:0;border-radius:999px;background:var(--faint);transition:all .3s}
+[aria-checked="true"]>.led{background:var(--accent);box-shadow:var(--led-glow)}
+
+.stack{display:grid}
+.stack>*{grid-area:1/1;min-width:0}
+.stack>[data-off]{visibility:hidden}
+
+.proj-head{display:flex;flex-direction:column;gap:24px}
+.proj-intro{display:flex;flex-direction:column;gap:14px;max-width:620px}
+.proj-name{font-size:clamp(32px,3.4vw,48px);font-weight:600;line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
+.body{font-size:clamp(15px,1.2vw,17px);line-height:1.65;color:var(--body)}
+.facts{display:flex;flex-wrap:wrap;gap:16px 40px}
+.facts>div{display:flex;flex-direction:column;gap:4px}
+.facts dd{font-size:14px;font-weight:600;color:var(--ink)}
+
+/* Device panel (design.md 6.3), one per section. */
+.panel{display:flex;flex-direction:column;gap:24px;padding:16px;border-radius:32px;background:var(--ground);box-shadow:var(--sh-device)}
+.screen-col{display:flex;flex-direction:column;justify-content:center;gap:14px;min-width:0}
+.screen-frame{border-radius:24px;padding:10px;box-shadow:var(--sh-screen)}
+.screen{position:relative;aspect-ratio:16/10;border-radius:16px;background:var(--screen);overflow:hidden}
+.clip{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center}
+.clip svg{width:28px;height:28px;color:var(--muted)}
+.clip-title{font-size:13px;font-weight:600;color:var(--ink-2)}
+.clip-spec{font-size:12px;line-height:1.5;color:var(--muted)}
+
+.clip-control{align-self:center;display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:600;color:var(--ink-2)}
+.clip-key{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--ground);
+  background:var(--ground);box-shadow:var(--sh-key);color:var(--ink);transition:all .3s}
+.clip-control:active .clip-key{box-shadow:var(--sh-key-pressed);color:var(--key-pressed)}
+.clip-control:focus-visible{outline:none}
+.clip-control:focus-visible .clip-key{outline:2px solid var(--accent);outline-offset:4px}
+.clip-key svg{width:16px;height:16px}
+
+.side{display:flex;flex-direction:column;gap:24px;min-width:0;padding:0 4px 8px}
+.side-body{display:flex;flex-direction:column;gap:24px}
+
+.switch{position:relative;align-self:center;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:320px;height:60px;
+  padding:6px;border-radius:999px;background:var(--ground);box-shadow:var(--sh-track)}
+.knob{position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 6px);border-radius:999px;background:var(--knob);box-shadow:var(--sh-knob);
+  transition:left .45s cubic-bezier(.34,1.4,.64,1)}
+.switch[data-value="test"] .knob{left:50%}
+.switch button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;
+  font-size:14px;font-weight:600;color:var(--switch-off);transition:color .3s}
+.switch button[aria-checked="true"]{color:var(--ink)}
+
+.view{display:flex;flex-direction:column;gap:18px}
+.rows{display:flex;flex-direction:column;gap:18px}
+.row{display:flex;align-items:center;gap:14px}
+.well{display:flex;align-items:center;justify-content:center;width:46px;height:46px;flex-shrink:0;border-radius:999px;color:var(--ink-2);box-shadow:var(--sh-well)}
+.well svg{width:19px;height:19px}
+.row-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.row-title{font-size:15px;font-weight:600;color:var(--ink)}
+.row-line{font-size:13px;line-height:1.5;color:var(--muted)}
+
+.numeral-row{display:flex;align-items:baseline;gap:14px}
+.numeral{font-family:Michroma,sans-serif;font-size:clamp(42px,4vw,56px);line-height:1;color:var(--accent)}
+.numeral-cap{max-width:240px;font-size:13px;line-height:1.5;color:var(--muted)}
+.note{display:flex;flex-direction:column;gap:4px}
+.note p{font-size:14px;line-height:1.55;color:var(--ink)}
+
+.tech{font-size:13px;line-height:1.6;color:var(--muted)}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.icon-key{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink-2)}
+.icon-key>span{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;border:1px solid var(--ground);
+  background:var(--ground);box-shadow:var(--sh-key);color:var(--ink);transition:all .3s}
+.icon-key:active>span{box-shadow:var(--sh-key-pressed);color:var(--key-pressed)}
+.icon-key svg{width:18px;height:18px}
+
+@media (min-width:900px){
+  .wrap{padding:0 48px}
+  .featured{padding:160px 0;gap:48px}
+  .feat-top{gap:18px}
+  .channels{display:flex;gap:20px}
+  .chan{padding:14px 26px}
+  .feat-head{display:flex;flex-direction:column;gap:40px}
+  .proj-head{flex-direction:row;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:40px}
+  .panel{display:grid;grid-template-columns:55fr 45fr;gap:40px;padding:32px;border-radius:48px;box-shadow:var(--sh-device-lg)}
+  .side{gap:32px;padding:8px 8px 8px 0}
+  .side-body{gap:32px}
+  .keys{display:flex;gap:28px}
+}
+@media (max-width:899.98px){
+  .feat-head{display:flex;flex-direction:column;gap:28px}
+}
+
+/* Review bar and notes: not part of the design. */
+.review{position:fixed;right:12px;bottom:12px;z-index:10;display:flex;gap:8px;padding:8px;border-radius:12px;background:#111;color:#fff;font:600 12px system-ui,sans-serif}
+.review button{padding:6px 10px;border-radius:8px;background:#333;color:#fff}
+.notes{max-width:880px;margin:0 auto;padding:0 16px 160px;font:14px/1.6 system-ui,sans-serif;color:var(--body)}
+.notes h2{font-size:16px;margin:0 0 8px;color:var(--ink)}
+.notes li{margin:0 0 6px 18px;list-style:disc}
+html.shot .review,html.shot .notes{display:none}
+</style>
+<script>
+  // Before paint: theme and screenshot mode from the query string.
+  (function(){
+    var q = new URLSearchParams(location.search)
+    if (q.get('theme') === 'dark') document.documentElement.setAttribute('data-theme','dark')
+    if (q.has('shot')) document.documentElement.classList.add('shot')
+  })()
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Paths in the style of src/components/ui/Icon.jsx (24px grid, 1.6 stroke). clipboard, pen, cloudUp, play, pause are new. -->
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="4" rx="1.5"/><rect x="13" y="10" width="7" height="10" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m9 8-4 4 4 4"/><path d="m15 8 4 4-4 4"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="6" rx="1.5"/><rect x="4" y="13" width="16" height="6" rx="1.5"/><path d="M8 8h.01M8 16h.01"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M12 16v4M8 20h8"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5.5" y="5" width="13" height="16" rx="2"/><path d="M9 3.5h6v3H9z"/><path d="m9 13.5 2 2 4-4"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4.5 19.5 5.5 15 16 4.5l3.5 3.5L9 18.5l-4.5 1z"/><path d="m13.5 7 3.5 3.5"/></symbol>
+    <symbol id="i-cloudUp" viewBox="0 0 24 24"><path d="M7.5 18a4 4 0 0 1-.7-7.9A5.5 5.5 0 0 1 17.6 9.3 4.3 4.3 0 0 1 17 18"/><path d="M12 20v-7.5M9.2 15.2 12 12.5l2.8 2.7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 5.8v12.4L18.5 12z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  </defs>
+</svg>
+
+<main class="wrap">
+<section id="featured" class="featured" aria-labelledby="featured-label">
+
+  <div class="feat-head">
+    <div class="feat-top">
+      <!-- ui.featured.eyebrow, now plural (copy change for the owner). The section is labelled by it, so its name
+           never changes when the channel does. -->
+      <p id="featured-label" class="eyebrow">Featured projects</p>
+      <!-- Channel keys: one Key per project, a radio group like the Build/Test switch. The selected key is latched
+           in (--sh-key-pressed) with its LED lit; the other stays raised, as a key you can press. -->
+      <div class="channels" role="radiogroup" aria-label="Project">
+        <button class="chan" type="button" role="radio" aria-checked="true" tabindex="0" data-project="manydokk"><span class="led" aria-hidden="true"></span>manydokk</button>
+        <button class="chan" type="button" role="radio" aria-checked="false" tabindex="-1" data-project="atelier"><span class="led" aria-hidden="true"></span>Atelier De Flora</button>
+      </div>
+    </div>
+
+    <!-- Both headings share one grid cell, so the block keeps the taller height and nothing below moves. -->
+    <div class="stack" aria-live="polite">
+      <div class="proj-head" data-for="manydokk">
+        <div class="proj-intro">
+          <p class="eyebrow">Personal project</p>
+          <h2 class="proj-name">manydokk</h2>
+          <p class="body">I designed and ran this project with an AI coding agent: I wrote the spec, planned the work, set the UX and visual direction, and reviewed and tested every change before it shipped.</p>
+        </div>
+        <dl class="facts">
+          <div><dt class="small-label">Role</dt><dd>Product owner &amp; QA</dd></div>
+          <div><dt class="small-label">Type</dt><dd>3D bouquet-builder flower shop</dd></div>
+          <div><dt class="small-label">Built with</dt><dd>Claude Code</dd></div>
+        </dl>
+      </div>
+      <div class="proj-head" data-for="atelier" data-off inert>
+        <div class="proj-intro">
+          <p class="eyebrow">JSD#13 Group Project</p>
+          <h2 class="proj-name">Atelier De Flora</h2>
+          <p class="body">A full-stack storefront for ready-made and custom bouquets, built as a team. I owned authentication, the admin dashboard, and several core customer-facing interfaces.</p>
+        </div>
+        <dl class="facts">
+          <div><dt class="small-label">Role</dt><dd>Full-stack developer</dd></div>
+          <div><dt class="small-label">Scope</dt><dd>Auth · Admin · Core UI</dd></div>
+          <div><dt class="small-label">Build</dt><dd>MERN + Stripe + Gemini</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="screen-col">
+      <div class="screen-frame">
+        <!-- Production: <video muted loop playsinline preload="none" poster="…webp" aria-label="…">, one per project,
+             only the selected one rendered. Plays while on screen (IntersectionObserver), pauses when off screen;
+             reduced motion shows the poster and waits for Play. -->
+        <div class="screen stack">
+          <div class="clip" data-for="manydokk">
+            <svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><use href="#i-play"/></svg>
+            <span class="clip-title">[Clip · manydokk 3D bouquet builder]</span>
+            <span class="clip-spec">16:10 · 1440×900 poster · muted loop</span>
+          </div>
+          <div class="clip" data-for="atelier" data-off>
+            <svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><use href="#i-play"/></svg>
+            <span class="clip-title">[Clip · Atelier De Flora storefront]</span>
+            <span class="clip-spec">16:10 · 1440×900 poster · muted loop</span>
+          </div>
+        </div>
+      </div>
+      <!-- Replaces the gallery dots. A looping clip needs a way to stop it (WCAG 2.2.2). -->
+      <button class="clip-control" type="button" data-paused="false">
+        <span class="clip-key"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><use href="#i-pause"/></svg></span>
+        <span class="clip-label">Pause clip</span>
+      </button>
+    </div>
+
+    <div class="side">
+      <div class="switch" role="radiogroup" aria-label="Project view" data-value="build">
+        <span class="knob" aria-hidden="true"></span>
+        <button type="button" role="radio" aria-checked="true" tabindex="0" data-view="build"><span class="led" aria-hidden="true"></span>Build</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-view="test"><span class="led" aria-hidden="true"></span>Test</button>
+      </div>
+
+      <!-- Each project's side (both views, tech line, keys) shares one grid cell, so the panel never changes height. -->
+      <div class="stack">
+
+        <div class="side-body" data-for="manydokk">
+          <div class="stack">
+            <div class="view" data-view="build">
+              <h3 class="eyebrow">What I did</h3>
+              <ul class="rows">
+                <li class="row"><span class="well"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
+                  <div class="row-text"><span class="row-title">Spec &amp; workflow</span><span class="row-line">Wrote the spec and project rules, split work into GitHub issues, defined what “done” means for every task</span></div></li>
+                <li class="row"><span class="well"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-pen"/></svg></span>
+                  <div class="row-text"><span class="row-title">UX &amp; brand</span><span class="row-line">Designed the 3D builder flow, the Cloud Cream theme, the name and logo</span></div></li>
+                <li class="row"><span class="well"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-cloudUp"/></svg></span>
+                  <div class="row-text"><span class="row-title">Shipped to production</span><span class="row-line">Deployed and debugged it on Vercel, MongoDB Atlas, Stripe (test mode) and Brevo</span></div></li>
+              </ul>
+            </div>
+            <div class="view" data-view="test" data-off inert>
+              <h3 class="eyebrow">How I tested</h3>
+              <div class="numeral-row">
+                <span class="numeral">[N]</span>
+                <span class="numeral-cap">[What the number counts, for example: end-to-end tests run before every merge]</span>
+              </div>
+              <div class="note"><span class="small-label">Real devices</span><p>Reviewed every round on desktop and iPhone, with screenshots at each breakpoint.</p></div>
+              <div class="note"><span class="small-label">Before every merge</span><p>Ran the full end-to-end suite.</p></div>
+              <div class="note"><span class="small-label">Live site</span><p>Smoke-tested payments and email on the live site.</p></div>
+            </div>
+          </div>
+          <p class="tech">Next.js · NestJS · MongoDB · react-three-fiber · Stripe</p>
+          <div class="keys">
+            <a class="icon-key" href="https://manydokk.vercel.app" target="_blank" rel="noreferrer"><span><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-globe"/></svg></span>Live demo</a>
+            <a class="icon-key" href="https://github.com/WithawatP/bloom-builder" target="_blank" rel="noreferrer"><span><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-code"/></svg></span>Code</a>
+          </div>
+        </div>
+
+        <div class="side-body" data-for="atelier" data-off inert>
+          <div class="stack">
+            <div class="view" data-view="build">
+              <h3 class="eyebrow">What I built</h3>
+              <ul class="rows">
+                <li class="row"><span class="well"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-lock"/></svg></span>
+                  <div class="row-text"><span class="row-title">Authentication</span><span class="row-line">Login, register, refresh token, password reset</span></div></li>
+                <li class="row"><span class="well"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-dashboard"/></svg></span>
+                  <div class="row-text"><span class="row-title">Admin dashboard</span><span class="row-line">Product catalog CRUD, order management, administrative tracking</span></div></li>
+                <li class="row"><span class="well"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-bag"/></svg></span>
+                  <div class="row-text"><span class="row-title">Customer-facing UI</span><span class="row-line">Navigation, product catalog, featured items, purchase history</span></div></li>
+              </ul>
+            </div>
+            <div class="view" data-view="test" data-off inert>
+              <h3 class="eyebrow">How I tested</h3>
+              <div class="numeral-row">
+                <span class="numeral">14</span>
+                <span class="numeral-cap">manual API requests in one Postman collection, grouped into Auth and Products</span>
+              </div>
+              <div class="note"><span class="small-label">Bug · Access control</span><p>userId sent in the URL let anyone read another user's data. Fixed by reading it from the JWT.</p></div>
+              <div class="note"><span class="small-label">Bug · Session expiry</span><p>Tokens expired after 15 minutes and plain fetch calls broke. Fixed with an axios refresh-token interceptor.</p></div>
+            </div>
+          </div>
+          <p class="tech">React 19 · Vite · Tailwind · Node · Express · MongoDB · Stripe · Gemini</p>
+          <div class="keys">
+            <a class="icon-key" href="https://jsd-13-group-project2-mc-kraken-spr.vercel.app" target="_blank" rel="noreferrer"><span><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-globe"/></svg></span>Live demo</a>
+            <a class="icon-key" href="https://github.com/JittrinP/JSD13_Group_Project2_McKraken_sprint2" target="_blank" rel="noreferrer"><span><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-code"/></svg></span>Frontend</a>
+            <a class="icon-key" href="https://github.com/JittrinP/McKraken_sprint3_Backend" target="_blank" rel="noreferrer"><span><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-server"/></svg></span>Backend</a>
+            <a class="icon-key" href="https://gp-02-data-system.vercel.app" target="_blank" rel="noreferrer"><span><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-monitor"/></svg></span>Deck</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="notes">
+  <h2>Mockup notes (not part of the design)</h2>
+  <ul>
+    <li>Two channel keys select the project; the heading, the clip, both Build/Test views, the tech line and the icon keys change with them. The Build/Test switch keeps its side when the project changes.</li>
+    <li>Every project's heading and side sit in one grid cell, so the section is as tall as its tallest state and nothing below moves when the channel or the side changes.</li>
+    <li>The screen holds a 16:10 clip box for each project; the real files come later. The pause key under the screen replaces the gallery dots.</li>
+    <li>Copy in [brackets] is for the owner. The manydokk copy is the owner's draft, not reviewed; the Test side tags (Real devices, Before every merge, Live site) are Claude's wording of the owner's sentence.</li>
+    <li>Try: <code>?theme=dark</code>, <code>?project=atelier</code>, <code>?view=test</code>, <code>?shot</code>. Arrow keys move inside both radio groups.</li>
+  </ul>
+</div>
+
+<div class="review" aria-hidden="true">
+  <button type="button" data-review="theme">Light / dark</button>
+</div>
+
+<script>
+(function(){
+  var q = new URLSearchParams(location.search)
+
+  function setOff(nodes, active){
+    nodes.forEach(function(n){
+      var on = active(n)
+      if (on) { n.removeAttribute('data-off'); n.removeAttribute('inert') }
+      else { n.setAttribute('data-off',''); n.setAttribute('inert','') }
+    })
+  }
+
+  // A radio group with roving tabindex and arrow keys (design.md 6.5).
+  function radioGroup(group, onChange){
+    var radios = Array.prototype.slice.call(group.querySelectorAll('[role="radio"]'))
+    function select(i, focus){
+      radios.forEach(function(r, j){
+        r.setAttribute('aria-checked', String(i === j))
+        r.tabIndex = i === j ? 0 : -1
+      })
+      if (focus) radios[i].focus()
+      onChange(radios[i])
+    }
+    radios.forEach(function(r, i){
+      r.addEventListener('click', function(){ select(i, false) })
+      r.addEventListener('keydown', function(e){
+        var n = radios.length, next = i
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % n
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + n) % n
+        else if (e.key === 'Home') next = 0
+        else if (e.key === 'End') next = n - 1
+        else return
+        e.preventDefault(); select(next, true)
+      })
+    })
+    return { select: function(id, attr){ radios.forEach(function(r, i){ if (r.getAttribute(attr) === id) select(i, false) }) } }
+  }
+
+  var project = 'manydokk', view = 'build'
+  var sw = document.querySelector('.switch')
+
+  function render(){
+    setOff(document.querySelectorAll('[data-for]'), function(n){ return n.getAttribute('data-for') === project })
+    setOff(document.querySelectorAll('.view[data-view]'), function(n){ return n.getAttribute('data-view') === view })
+    sw.setAttribute('data-value', view)
+  }
+
+  var channels = radioGroup(document.querySelector('.channels'), function(r){ project = r.getAttribute('data-project'); render() })
+  var sides = radioGroup(sw, function(r){ view = r.getAttribute('data-view'); render() })
+
+  if (q.get('project') === 'atelier') channels.select('atelier', 'data-project')
+  if (q.get('view') === 'test') sides.select('test', 'data-view')
+  render()
+
+  var clip = document.querySelector('.clip-control')
+  clip.addEventListener('click', function(){
+    var paused = clip.getAttribute("data-paused") !== "true"
+    clip.setAttribute("data-paused", String(paused))
+    clip.querySelector('.clip-label').textContent = paused ? 'Play clip' : 'Pause clip'
+    clip.querySelector('use').setAttribute('href', paused ? '#i-play' : '#i-pause')
+  })
+
+  document.querySelector('[data-review="theme"]').addEventListener('click', function(){
+    var root = document.documentElement
+    root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')
+  })
+})()
+</script>
+</body>
+</html>

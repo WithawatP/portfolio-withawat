@@ -2,9 +2,9 @@ import { existsSync } from "node:fs";
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import { experiences, featuredProject, profile, skillGroups } from "./src/data/portfolio.js";
+import { experiences, profile, projects, skillGroups } from "./src/data/portfolio.js";
 
-const OG_IMAGE = { path: "/og-image.png", width: 1200, height: 630, alt: "Withawat Phiraban, Junior Software Developer and QA Tester" };
+const OG_IMAGE = { path: "/og-image.png", width: 1200, height: 630, alt: "Withawat Phiraban, QA Tester and Junior Software Developer" };
 
 // The site's address from VITE_SITE_URL (.env), without a trailing slash, or null while it is empty or not
 // a public http(s) address, so a build never ships a wrong or localhost URL.
@@ -100,7 +100,6 @@ function sitemapXml(url) {
 
 // llms.txt (llmstxt.org): only what the page itself shows, from portfolio.js, so it cannot drift. No phone.
 function llmsTxt(url, { cvExists }) {
-  const project = featuredProject;
   const lines = [
     `# ${profile.name}`,
     "",
@@ -108,12 +107,16 @@ function llmsTxt(url, { cvExists }) {
     "",
     `${profile.statusLong}.`,
     "",
-    `## Featured project: ${project.name} (${project.context})`,
-    `- ${project.summary}`,
-    `- ${project.facts.map((fact) => `${fact.label}: ${fact.value}`).join(" · ")}`,
-    `- Tested with ${project.testing.requestCount} ${project.testing.requestCaption}.`,
-    ...project.testing.bugs.map((bug) => `- ${bug.tag}: ${bug.short}`),
-    ...project.links.map((link) => `- [${link.label}](${link.href})`),
+    "## Featured projects",
+    ...projects.flatMap((project) => [
+      "",
+      `### ${project.name} (${project.context})`,
+      `- ${project.summary}`,
+      `- ${project.facts.map((fact) => `${fact.label}: ${fact.value}`).join(" · ")}`,
+      `- Tested with ${project.testing.count} ${project.testing.countCaption}.`,
+      ...project.testing.notes.map((note) => `- ${note.tag}: ${note.short}`),
+      ...project.links.map((link) => `- [${link.label}](${link.href})`),
+    ]),
     "",
     "## Work experience",
     ...experiences.map((job) => `- ${job.role}, ${job.company} (${job.period})`),
