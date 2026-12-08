@@ -21,10 +21,61 @@ export const coreStack = en.coreStack
 
 export const quickContacts = en.quickContacts
 
-// The Featured projects section, in the order of portfolio.js. manydokk is still the English copy: its Thai
-// draft waits for the owner's review (nothing unreviewed is merged).
+// The Featured projects section, in the order of portfolio.js (manydokk reviewed by the owner, 2026-12-08).
+// \u2060 (word joiner, invisible) keeps a Thai word or phrase on one line where the browser split it at 360px.
 export const projects = [
-  en.projects[0],
+  {
+    ...en.projects[0],
+    context: 'โปรเจกต์ส่วนตัว',
+    summary:
+      'ออกแบบและดูแลโปรเจกต์นี้ร่วมกับ AI coding agent: เขียน spec วางแผนงาน กำหนดทิศทาง UX และงาน\u2060ภาพ แล้วรีวิวและทดสอบทุกการเปลี่ยนแปลงก่อนขึ้น\u2060จริง',
+    facts: [
+      { label: 'บทบาท', value: 'Product owner & QA' },
+      { label: 'ประเภท', value: 'ร้านดอกไม้ที่จัดช่อเองได้แบบ 3D' },
+      { label: 'สร้างด้วย', value: 'Claude Code' },
+    ],
+    links: [
+      { ...en.projects[0].links[0], shortLabel: 'เดโม' },
+      { ...en.projects[0].links[1], shortLabel: 'โค้ด' },
+    ],
+    buildTitle: 'สิ่งที่ผมทำ',
+    buildRows: [
+      {
+        icon: 'clipboard',
+        title: 'Spec และ workflow',
+        line: 'เขียน spec และกติกาของโปรเจกต์ แตกงานเป็น GitHub issues และกำหนดว่างานแต่ละชิ้นต้องเป็นอย่างไรจึงนับว่า “เสร็จ”',
+      },
+      {
+        icon: 'pen',
+        title: 'UX และแบรนด์',
+        line: 'ออกแบบ flow การจัดช่อแบบ 3D ธีม Cloud Cream ชื่อ และโลโก้',
+      },
+      {
+        icon: 'cloudUp',
+        title: 'ขึ้น production',
+        line: 'deploy และแก้ปัญหาบน Vercel, MongoDB Atlas, Stripe (test mode) และ Brevo',
+      },
+    ],
+    testing: {
+      ...en.projects[0].testing,
+      title: 'วิธีที่ผมทดสอบ',
+      countCaption: 'เทสต์ end-to-end ที่รันครบทุกตัวก่อน merge ทุกครั้ง',
+      notes: [
+        {
+          tag: 'อุปกรณ์จริง',
+          short: 'รีวิวทุกรอบบนเดสก์ท็อปและ iPhone พร้อมภาพหน้า\u2060จอทุก breakpoint',
+        },
+        {
+          tag: 'ก่อน merge ทุกครั้ง',
+          short: 'รันชุดเทสต์ end-to-end ครบทั้งชุด',
+        },
+        {
+          tag: 'เว็บที่ใช้งานจริง',
+          short: 'smoke test การชำระเงินและอีเมลบนเว็บที่ใช้\u2060งาน\u2060จริง',
+        },
+      ],
+    },
+  },
   {
     ...en.projects[1],
     context: 'โปรเจกต์กลุ่ม JSD#13',
@@ -165,9 +216,16 @@ export const ui = {
     eyebrow: 'โปรเจกต์เด่น',
     views: { build: 'พัฒนา', test: 'ทดสอบ' },
     viewsLabel: 'มุมมองโปรเจกต์',
-    // English until the owner reviews the Thai draft.
-    projectsLabel: en.ui.featured.projectsLabel,
-    clip: en.ui.featured.clip,
+    projectsLabel: 'โปรเจกต์',
+    // The screen is the clip's play and pause button; the description is read with it.
+    clip: {
+      pause: 'หยุดคลิป',
+      play: 'เล่นคลิป',
+      description: {
+        manydokk: 'คลิปหน้าจอเครื่องมือจัดช่อดอกไม้แบบ 3D ของ manydokk',
+        atelier: 'คลิปหน้าจอร้านค้าออนไลน์ Atelier De Flora',
+      },
+    },
   },
   experience: {
     title: 'ประสบการณ์ทำงาน',

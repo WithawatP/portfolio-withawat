@@ -25,7 +25,7 @@ The redesign was built on `redesign-v2`, now merged into `main`. The v2 phases (
 | D1 | Light and dark theme (see D1 and L1) | Done, merged into `main` (PR #6, `aa7de3d`) |
 | L1 | Thai and English, `/` and `/th/` (see D1 and L1) | Done, merged into `main` (PR #7, `850cd1d`) after two rounds of the owner's copy review |
 | H1 | Experience scroll hint: a faint bobbing arrow while the section is pinned (see H1) | Approved by the owner after one change (bigger, two chevrons); committed on branch `experience-scroll-hint`, not merged |
-| F2 | Featured projects: manydokk and Atelier De Flora in one device panel, project keys, a looping clip in the screen instead of the Swiper gallery (see F2) | Built and committed on branch `two-projects`, not pushed; the Thai copy of manydokk and the new ui strings wait for the owner's review |
+| F2 | Featured projects: manydokk and Atelier De Flora in one device panel, project keys, a looping clip in the screen instead of the Swiper gallery (see F2) | Built and committed on branch `two-projects` with the owner-reviewed Thai copy; not pushed or merged |
 
 ## Deployed
 
@@ -97,7 +97,7 @@ Two features, planned with the owner on 2026-11-06, both merged into `main`: D1 
 - **As built:** `FeaturedProject.jsx` (project keys as a radio group, every project's heading and side in one grid cell each, heading levels h2 eyebrow / h3 project name / h4 view title), `ui/ProjectClip.jsx` (the screen button, IntersectionObserver at 25%, reduced motion, glyph), five icons in `Icon.jsx` (clipboard, cloudUp, pause, pen, play), the glyph keyframes in `index.css` and the entrance step 2 on `.device-clip`. Clips in `src/assets/clips/` (1200x750; manydokk 294 kB WebM / 262 kB MP4, Atelier 808 kB / 980 kB; posters 26 / 43 kB). `swiper` and the three `atelier-*.webp` screenshots are removed.
 - **The reader's pause holds** across projects and scrolling (WCAG 2.2.2: a looping clip must be stoppable). The label changes between "Pause clip" and "Play clip"; `aria-pressed` is left out, because a toggle whose label changes with its state reads wrongly with it (WAI-ARIA APG button pattern). Owner to confirm.
 - **Measured** on the production build: overflow 0 at 360/390/768/1024/1440 on `/` and `/th/` in both themes; page height at 390 is 4043px on `/` (was 3950) and 3988px on `/th/` (was 3894); the section keeps one height across the four project/side states; no console errors or hydration warnings; clips load nothing before the first play, play at 25% on screen, pause off screen and when scrolled past, hold a reader's pause, and with reduced motion stay on the poster until Play. Lint and build pass.
-- **Thai:** waiting for the owner. Until then `/th/` shows manydokk and the new ui strings in English (`portfolio.th.js` takes them from `portfolio.js`).
+- **Thai (owner-reviewed 2026-12-08):** manydokk and the new ui strings as drafted, except the owner's "สิ่งที่ผมทำ" (Build title) and "วิธีที่ผมทดสอบ" (Test title) for manydokk; Atelier keeps its own. "โปรเจกต์เด่น", the nav "โปรเจกต์" and "ดูโปรเจกต์ของผม" stay (Thai has no plural). `aria-pressed` is left out and the two English clip descriptions are kept (owner). At 360px the browser split "หน้าจอ", "ใช้งาน" and "งานภาพ" across lines and left "จริง" alone at the end of two lines, so the strings hold a word joiner (`⁠`, invisible) inside หน้า⁠จอ, ขึ้น⁠จริง, ใช้⁠งาน⁠จริง and งาน⁠ภาพ; the wording is unchanged. After that the Thai lines wrap cleanly at 360 and 390. Page height at 390 on `/th/` stays 3988px.
 
 ## H1: Experience scroll hint (branch `experience-scroll-hint`)
 
@@ -223,7 +223,6 @@ Five test rounds with the owner on a desktop and a real iPhone. design.md sectio
 ## Needs from owner
 
 - New exports of the clips if they change (`D:\Coding\portfolio-videos\out\web\`, copied into `src/assets/clips/`); bug screenshots if any.
-- Review of the Thai draft for manydokk and the new ui strings (F2).
 
 ## Optional (not scheduled)
 
