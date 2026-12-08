@@ -21,58 +21,63 @@ export const coreStack = en.coreStack
 
 export const quickContacts = en.quickContacts
 
-export const featuredProject = {
-  ...en.featuredProject,
-  context: 'โปรเจกต์กลุ่ม JSD#13',
-  summary:
-    'ร้านค้าออนไลน์ full-stack สำหรับช่อดอกไม้สำเร็จรูปและช่อที่จัดเองได้ ทำร่วมกันเป็นทีม โดยรับผิดชอบระบบ authentication แอดมินแดชบอร์ด และ หน้าจอ interfaces ที่ลูกค้าใช้งาน',
-  facts: [
-    { label: 'บทบาท', value: 'Full-stack developer' },
-    { label: 'ขอบเขต', value: 'Auth · Admin · Core UI' },
-    { label: 'เทคโนโลยี', value: 'MERN + Stripe + Gemini' },
-  ],
-  links: [
-    { ...en.featuredProject.links[0], shortLabel: 'เดโม' },
-    { ...en.featuredProject.links[1], shortLabel: 'Frontend' },
-    { ...en.featuredProject.links[2], shortLabel: 'Backend' },
-    { ...en.featuredProject.links[3], shortLabel: 'สไลด์' },
-  ],
-  buildTitle: 'สิ่งที่ทำ',
-  buildRows: [
-    {
-      icon: 'lock',
-      title: 'Authentication',
-      line: 'เข้าสู่ระบบ สมัครสมาชิก refresh token และรีเซ็ตรหัสผ่าน',
-    },
-    {
-      icon: 'dashboard',
-      title: 'แอดมินแดชบอร์ด',
-      line: 'CRUD แคตตาล็อกสินค้า จัดการคำสั่งซื้อ และติดตามงานหลังบ้าน',
-    },
-    {
-      icon: 'bag',
-      title: 'หน้าจอฝั่งลูกค้า',
-      line: 'เมนูนำทาง แคตตาล็อกสินค้า สินค้าแนะนำ และประวัติการสั่งซื้อ',
-    },
-  ],
-  testing: {
-    ...en.featuredProject.testing,
-    title: 'วิธีที่ใช้ทดสอบ',
-    requestCaption: 'requests API ที่ทดสอบแบบ manual ใน Postman collection เดียว แบ่งเป็นโฟลเดอร์ Auth และ Products',
-    bugs: [
+// The Featured projects section, in the order of portfolio.js. manydokk is still the English copy: its Thai
+// draft waits for the owner's review (nothing unreviewed is merged).
+export const projects = [
+  en.projects[0],
+  {
+    ...en.projects[1],
+    context: 'โปรเจกต์กลุ่ม JSD#13',
+    summary:
+      'ร้านค้าออนไลน์ full-stack สำหรับช่อดอกไม้สำเร็จรูปและช่อที่จัดเองได้ ทำร่วมกันเป็นทีม โดยรับผิดชอบระบบ authentication แอดมินแดชบอร์ด และ หน้าจอ interfaces ที่ลูกค้าใช้งาน',
+    facts: [
+      { label: 'บทบาท', value: 'Full-stack developer' },
+      { label: 'ขอบเขต', value: 'Auth · Admin · Core UI' },
+      { label: 'เทคโนโลยี', value: 'MERN + Stripe + Gemini' },
+    ],
+    links: [
+      { ...en.projects[1].links[0], shortLabel: 'เดโม' },
+      { ...en.projects[1].links[1], shortLabel: 'Frontend' },
+      { ...en.projects[1].links[2], shortLabel: 'Backend' },
+      { ...en.projects[1].links[3], shortLabel: 'สไลด์' },
+    ],
+    buildTitle: 'สิ่งที่ทำ',
+    buildRows: [
       {
-        ...en.featuredProject.testing.bugs[0],
-        tag: 'บั๊ก · การควบคุมสิทธิ์เข้าถึง',
-        short: 'userId ถูกส่งมาใน URL ทำให้ใครก็อ่านข้อมูลของผู้ใช้คนอื่นได้ แก้โดยอ่าน userId จาก JWT แทน',
+        icon: 'lock',
+        title: 'Authentication',
+        line: 'เข้าสู่ระบบ สมัครสมาชิก refresh token และรีเซ็ตรหัสผ่าน',
       },
       {
-        ...en.featuredProject.testing.bugs[1],
-        tag: 'บั๊ก · Session หมดอายุ',
-        short: 'Token หมดอายุหลัง 15 นาที ทำให้การเรียก fetch แบบธรรมดาใช้งานไม่ได้ แก้ด้วย refresh-token interceptor ของ axios',
+        icon: 'dashboard',
+        title: 'แอดมินแดชบอร์ด',
+        line: 'CRUD แคตตาล็อกสินค้า จัดการคำสั่งซื้อ และติดตามงานหลังบ้าน',
+      },
+      {
+        icon: 'bag',
+        title: 'หน้าจอฝั่งลูกค้า',
+        line: 'เมนูนำทาง แคตตาล็อกสินค้า สินค้าแนะนำ และประวัติการสั่งซื้อ',
       },
     ],
+    testing: {
+      ...en.projects[1].testing,
+      title: 'วิธีที่ใช้ทดสอบ',
+      countCaption: 'requests API ที่ทดสอบแบบ manual ใน Postman collection เดียว แบ่งเป็นโฟลเดอร์ Auth และ Products',
+      notes: [
+        {
+          ...en.projects[1].testing.notes[0],
+          tag: 'บั๊ก · การควบคุมสิทธิ์เข้าถึง',
+          short: 'userId ถูกส่งมาใน URL ทำให้ใครก็อ่านข้อมูลของผู้ใช้คนอื่นได้ แก้โดยอ่าน userId จาก JWT แทน',
+        },
+        {
+          ...en.projects[1].testing.notes[1],
+          tag: 'บั๊ก · Session หมดอายุ',
+          short: 'Token หมดอายุหลัง 15 นาที ทำให้การเรียก fetch แบบธรรมดาใช้งานไม่ได้ แก้ด้วย refresh-token interceptor ของ axios',
+        },
+      ],
+    },
   },
-}
+]
 
 export const experiences = [
   {
@@ -160,11 +165,9 @@ export const ui = {
     eyebrow: 'โปรเจกต์เด่น',
     views: { build: 'พัฒนา', test: 'ทดสอบ' },
     viewsLabel: 'มุมมองโปรเจกต์',
-    gallery: [
-      'หน้าแคตตาล็อกสินค้าพร้อมตัวกรองและการ์ดช่อดอกไม้',
-      'หน้าแรกของ Atelier De Flora พร้อมเครื่องมือจัดช่อดอกไม้เอง',
-      'บล็อกการดูแลดอกไม้ พร้อมคู่มือและเรื่องราวจากสตูดิโอ',
-    ],
+    // English until the owner reviews the Thai draft.
+    projectsLabel: en.ui.featured.projectsLabel,
+    clip: en.ui.featured.clip,
   },
   experience: {
     title: 'ประสบการณ์ทำงาน',

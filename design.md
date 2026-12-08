@@ -7,6 +7,7 @@ Content and copy still come from `src/data/portfolio.js`.
 Visual reference: the approved mockup of Hero + Featured project, saved in the repo as
 `docs/mockup/hero-featured.html` (plain static HTML; open it in a browser). Match it. Where this file and the mockup differ, this file wins.
 The mockup shows the Build side selected; the Test side is the hidden `[data-side="test"]` block.
+Featured projects with two projects (ROADMAP F2) is approved in `docs/mockup/projects-two.html`, with one change by the owner: the screen itself plays and pauses the clip, so there is no pause key under it (section 6.4).
 
 ---
 
@@ -15,17 +16,17 @@ The mockup shows the Build side selected; the Test side is the hidden `[data-sid
 Neumorphism works as an accent, not as the whole page. So:
 
 - **Flat ground by default.** Headings, paragraphs, lists and labels sit directly on the page ground. No cards around text. The Skills tray (section 8) is the one exception.
-- **Depth only for objects.** Raised means "you can press it" (keys, the switch knob, the nav capsules) or "this is the one device" (the Featured project panel); the small icon circle in the Skills tray is raised too. Inset means "a well or a screen" (icon wells, the gallery screen, the switch track, the status pill, the Skills tray, the nav sockets).
+- **Depth only for objects.** Raised means "you can press it" (keys, the switch knob, the nav capsules) or "this is the one device" (the Featured projects panel); the small icon circle in the Skills tray is raised too. Inset means "a well or a screen" (icon wells, the clip screen, the switch track, the status pill, the Skills tray, the nav sockets).
 - **One container level inside a section, at most.** The device panel may hold a screen. The Skills tray may hold its icon circle. Nothing else nests.
-- **Three peaks, one main.** The hero contour is the main visual moment of the page. Two smaller peaks answer it further down (section 7): the device panel's entrance in Featured project, and at the end of the page the Experience timeline opening role by role with the footer waves sliding. They stay smaller than the hero: no new colours, no new objects, motion only.
-- **One accent colour,** used in five places only (section 3).
+- **Three peaks, one main.** The hero contour is the main visual moment of the page. Two smaller peaks answer it further down (section 7): the device panel's entrance in Featured projects, and at the end of the page the Experience timeline opening role by role with the footer waves sliding. They stay smaller than the hero: no new colours, no new objects, motion only.
+- **One accent colour,** used in four places only (section 3).
 
 ## 2. Tokens
 
 ```css
 :root {
   --ground: #DADADA;        /* page and every raised object */
-  --screen: #E9E9E9;        /* inside the gallery screen only */
+  --screen: #E9E9E9;        /* inside the clip screen only */
   --ink: #2A2A2A;           /* headings, name, key labels (never pure black) */
   --ink-2: #3E3E3E;         /* role line, nav, small labels on keys */
   --body: #4F4A4C;          /* paragraphs (slightly warm, not flat grey) */
@@ -107,19 +108,20 @@ The contours (section 6.7) and the theme switch (section 6.8) have tokens of the
 
 - **Which theme:** the first visit follows `prefers-color-scheme`. Once the reader uses the switch, the choice is kept in `localStorage` and wins from then on; there is no way back to "follow the system" (two states only). Until then, a change of the system theme applies at once. An inline script in `index.html` sets `data-theme` and `theme-color` before the first paint, so the prerendered page never flashes the wrong theme.
 - **Without JavaScript** the page is light and the switch is hidden (it could not work).
-- **Not themed:** the share image, the favicon, the gallery screenshots and the CV. `theme-color` follows the theme (`--ground`).
+- **Not themed:** the share image, the favicon, the project clips and their posters, and the CV. `theme-color` follows the theme (`--ground`).
 
 ## 3. Accent rules
 
 `#651C32` appears only on:
 1. the primary key (Download CV, Send email),
-2. LEDs (the selected side of every knob switch, the open row on the timeline, the active link of the desktop nav),
-3. one large numeral per section (for example "14" on the Test side),
-4. the active gallery dot,
-5. the ball of the mobile nav.
+2. LEDs (the selected side of every knob switch, the selected project key, the open row on the timeline, the active link of the desktop nav),
+3. one large numeral on screen per section (for example "14" on the Test side; each project has its own, and only the selected project's shows),
+4. the ball of the mobile nav.
+
+The active gallery dot was the fifth place until the gallery became a clip (ROADMAP F2).
 
 Plus the keyboard focus ring (section 6.1), which is an accessibility signal, not decoration.
-In the dark theme the accent is `#8C2A47`, in the same places: `#651C32` sank into the dark ground (1.2:1, the LEDs and the gallery dot nearly vanished). `#8C2A47` is 1.7:1 against it, and white on it 8.3:1. It is the same colour, lifted for the ground, not a second accent.
+In the dark theme the accent is `#8C2A47`, in the same places: `#651C32` sank into the dark ground (1.2:1, the LEDs and the old gallery dot nearly vanished). `#8C2A47` is 1.7:1 against it, and white on it 8.3:1. It is the same colour, lifted for the ground, not a second accent.
 The status pill LED is green by the owner's decision. It is the one exception to the single-accent rule. Green appears nowhere else.
 Nowhere else: not on links, headings, borders, icons or hover states.
 
@@ -165,15 +167,15 @@ Approved in `docs/mockup/thai-fonts.html` (ROADMAP L1).
 - The name must never overlap the contour. If it would, shrink the name with the clamp; never move the contour over it. One exception, by the owner's decision: below 900px, while the page scrolls, the text moving up (section 7) may pass over the faded lower part of the contour band.
 
 ### Navigation
-- Desktop, in the Hero: spaced uppercase links (Project, Experience, Skills, Contact), 12px, 600, tracking 0.22em, then the language link (section 6.9) and the theme switch (section 6.8), 12px apart, 40px after the last link.
+- Desktop, in the Hero: spaced uppercase links (Projects, Experience, Skills, Contact), 12px, 600, tracking 0.22em, then the language link (section 6.9) and the theme switch (section 6.8), 12px apart, 40px after the last link.
 - Desktop, past the Hero: a sticky raised capsule, approved in `docs/mockup/contact-desktop.html`.
-  - **Capsule:** `--ground`, `--sh-capsule`, radius 999px, 56px tall, centred, 20px from the top of the screen. WP (Michroma 12px), then Project, Experience, Skills, Contact (12px, 600, uppercase, tracking 0.2em), then the language link (section 6.9) and the theme switch (section 6.8), 12px apart. The phone's bottom nav has neither: it keeps its five icons.
+  - **Capsule:** `--ground`, `--sh-capsule`, radius 999px, 56px tall, centred, 20px from the top of the screen. WP (Michroma 12px), then Projects, Experience, Skills, Contact (12px, 600, uppercase, tracking 0.2em), then the language link (section 6.9) and the theme switch (section 6.8), 12px apart. The phone's bottom nav has neither: it keeps its five icons.
   - **Active link:** a 7px LED in `--accent` with `--led-glow` and `--ink` text. The others have a 7px `--faint` dot and `--switch-off` text. The active link has `aria-current`.
   - **Appearing:** once the Hero has left the screen, it fades in and moves down 8px over 0.3s. While hidden it cannot be reached with Tab. With reduced motion it appears at once.
   - **Logic:** the same scroll-spy and navigation lock as the mobile nav. `scroll-padding-top` is 124px at >= 900px, 48px below the capsule, which ends 76px down.
 - Mobile: a floating raised capsule with icons only, approved in `docs/mockup/contact-mobile.html`. Ball and socket style adapted from "splendid-mole-76" by the404_1512 on uiverse.io (MIT); put a credit comment in the component.
   - **Capsule:** `--ground`, `--sh-capsule`, radius 999px, 12px from the left and right of the screen, 16px plus `safe-area-inset-bottom` from the bottom.
-  - **Sockets:** five in a row, 40px, `--sh-socket`, each with a 15px icon from `Icon.jsx` in the centre (home, folder, briefcase, code, mail). No visible text; each link has an `aria-label` (Home, Project, Work, Skills, Contact) and is at least 44px tall and wide. The active icon sits above the ball and is `--on-accent`; the others are `--ink` at 40%. The timing is in section 7.
+  - **Sockets:** five in a row, 40px, `--sh-socket`, each with a 15px icon from `Icon.jsx` in the centre (home, folder, briefcase, code, mail). No visible text; each link has an `aria-label` (Home, Projects, Work, Skills, Contact) and is at least 44px tall and wide. The active icon sits above the ball and is `--on-accent`; the others are `--ink` at 40%. The timing is in section 7.
   - **Ball:** 40px, `--accent`, `--sh-ball`. It rolls to the socket of the active section with `transform: translateX()`, never `left`, so page work cannot stall it, and the timing in section 7. With reduced motion it moves at once.
   - **Logic:** the existing scroll-spy and its navigation lock stay. The active link has `aria-current`. Home scrolls to `scrollY` 0, not to the Hero element, which starts below the WP row. Sections have a `scroll-margin-top` of `env(safe-area-inset-top)`, so they never land under the status bar.
   - The page leaves room under the footer, so the capsule never covers the last key or the footer at the end of the scroll.
@@ -192,28 +194,34 @@ Based on "witty-wolverine-69" by javierBarroso on uiverse.io (MIT). Put a credit
 - Pad key (Contact at >= 900px): 100px tall, radius 18px, padding 16px 18px, icon 19px top left, label bottom left (15px on the primary, 14px on the others).
 - Focus: `outline: 2px solid var(--accent); outline-offset: 4px` on `:focus-visible`.
 - Hover effects only inside `@media (hover: hover)`.
-- Every button and icon link uses the Key; the old `UiverseButton` and styled-components were removed in R7.
+- Project key (Featured projects): a Key with an 8px LED before the label (15px, 600), padding 14px 12px below 900px and 14px 26px at >= 900px, one line. The keys form a `role="radiogroup"` (arrow keys, Home, End). The selected key stays pressed in (`--sh-key-pressed`, text `--ink`, LED `--accent` with `--led-glow`); the others are raised (`--sh-key`, text `--switch-off`, LED `--faint`) and press in on `:active`. Below 900px two keys share a 2-column grid, 12px apart; at >= 900px they sit in a row, 20px apart.
+- Every button and icon link uses the Key; the old `UiverseButton` and styled-components were removed in R7. The clip screen (section 6.4) is the one button that is not a Key.
 
 ### 6.2 Status pill
 Inset (`--sh-well`), radius 999px, text 12–13px 600 `--ink-2`.
 The LED is the green light from before R1: a 10px dot in `--led` over a 10px `animate-ping` ring in `--led` at `opacity-75`, with no glow. It is used in the Hero, the mobile nav row and Contact. With reduced motion on, the ping stops and the dot stays still.
 
-### 6.3 Device panel (Featured project only)
+### 6.3 Device panel (Featured projects only)
+- One panel for every project (approved in `docs/mockup/projects-two.html`). Above it, on flat ground: the section's `h2` as a small uppercase eyebrow ("FEATURED PROJECTS", as in Contact), the project keys (section 6.1), then the selected project's eyebrow (its context), its name (`h3`, the section-title size of section 4), its summary and its facts. The project keys choose what the heading, the screen and the side show; the Build/Test switch keeps its side when the project changes.
+- Every project's heading shares one grid cell, and so does every project's side, so the section is as tall as its tallest state and nothing below it moves when the project or the side changes. A hidden project is `inert` and `visibility: hidden`.
 - Radius 32px and padding 16px on mobile; radius 48px and padding 32px at >= 900px. `--sh-device` / `--sh-device-lg`. Its entrance is in section 7.
 - Mobile: stacked (screen, switch, content, tech line, icon keys). Desktop: two columns, screen 55% left, side 45% right.
 
-### 6.4 Screen (gallery)
-- Inset frame: radius 24px, padding 10px, `--sh-screen`. Inner area radius 16px, `--screen`, `aspect-ratio: 16 / 10` to match the screenshots, vertically centred in its column.
-- The existing Swiper lives inside the screen. Keep its configuration (no loop, no autoplay, no lightbox).
-- Slides are about 88% of the screen width: the main image is never cropped and the neighbouring images still show at the edges.
-- Pagination under the screen: inactive dots 6px `--faint`, active dot an 18x6px pill in `--accent`.
+### 6.4 Screen (clip)
+- Inset frame: radius 24px, padding 10px, `--sh-screen`. Inner area radius 16px, `--screen`, `aspect-ratio: 16 / 10` to match the clips, vertically centred in its column.
+- Each project has a short silent loop (1200x750): `<video muted loop playsinline preload="none" poster>` with a WebM `<source>` first and an MP4 one after it, and a WebP poster. Only the selected project's clip is in the page. The Swiper gallery and its dots are gone (ROADMAP F2).
+- **Plays only on screen:** an IntersectionObserver plays the clip while at least a quarter of the screen is visible and pauses it otherwise. Nothing loads before the first play, so the poster is all the page downloads until then.
+- **The screen is the control** (no key under it): the inner area is a `<button>` around the video. Click, tap, Enter or Space pauses or plays. Its `aria-label` is "Pause clip" or "Play clip", whichever it does next, and an `aria-describedby` text says what the clip shows. The keys' focus ring (section 6.1).
+- **Glyph:** nothing stays on the picture. A 48px `--ground` disc with `--sh-key` and the play or pause icon (what the screen does next, like its label) fades in and out over 0.9s after a toggle and when the screen gets keyboard focus.
+- **The reader's choice holds:** after a pause, the clip stays paused when the project changes and when it comes back on screen, until the reader plays it again.
+- **Reduced motion:** the clip shows its poster and does not start by itself; "Play clip" starts it. There is no glyph.
 
 ### 6.5 Build / Test switch
 - `role="radiogroup"`, two buttons with `role="radio"` and `aria-checked`. Arrow keys move between them.
 - Track: 60px tall, full width up to 320px, **centred in its column** (`align-self: center`), radius 999px, `--sh-track`, padding 6px.
 - Knob: `--knob` with `--sh-knob`, half the track width, slides between `left: 6px` and `left: 50%` with `transition: left .45s cubic-bezier(.34, 1.4, .64, 1)`.
 - Each label has an 8px LED: selected = `--accent` + `--led-glow`, text `--ink`; unselected = `--faint`, no glow, text `#555555`. On the Featured switch the selected LED lights as the last step of the panel's entrance (section 7) and is off before it; with reduced motion it is always lit.
-- Both content sides sit in the same grid cell so the panel height does not jump; the hidden side gets `inert`.
+- Both content sides sit in the same grid cell so the panel height does not jump; the hidden side gets `inert`. With two projects, every project's sides share that cell too (section 6.3).
 - Build side: "WHAT I BUILT" label, then rows of icon well (46px, `--sh-well`) + title + one secondary line.
 - Test side: "HOW I TESTED" label, the large numeral with its caption, then one block per bug (eyebrow label + one sentence: symptom and fix).
 
@@ -262,7 +270,7 @@ The page has three peaks. The hero is the main one; the other two are smaller an
   - **The levels' range** ends at 400px of scroll at >= 900px and when the band leaves the screen below 900px. They ease out (`1 - (1 - p)²`, as `linear()` samples): fastest at the first pixel, settling by the end. `useHeroMotion` measures every range.
 - **Hero text:** the text column moves up 60px and fades to 0.4 from `scrollY` 0 until the Hero leaves the top of the screen. Its keys stay clickable.
 - **Mouse on the contour:** at >= 900px with `hover: hover` and `pointer: fine`, each level follows the pointer: outer up to 8px, middle 20px, inner 36px either way. The follow fades out with the same curve as the levels rise, so at the end of their range it is gone: mouse and scroll together never close a gap. It uses `requestAnimationFrame` and a smoothed follow, and runs only while the Hero is on screen.
-- **Peak 2: the device panel's entrance.** The one exception to the ban on entrance animation (section 10). When about a quarter of the panel is on screen (an IntersectionObserver on a wrapper that never moves), three steps play in a row: (1) the panel rises from `translateY(160px)` at >= 900px or `90px` below, and `scale(0.94)`, to its place in 0.65s with the switch knob's easing `cubic-bezier(0.34, 1.4, 0.64, 1)`, so it overshoots a few px and settles; (2) the slides in its screen go from opacity 0.15 to 1 in 0.6s, as if the screen had just been switched on; (3) the switch's selected LED lights over 0.3s. Transform and opacity only: nothing in the layout moves, and the text is in the DOM and readable all along. It plays again only after the panel has gone off the bottom of the screen (the reader scrolled back above it) and comes back in; returning to it from below shows it finished. With reduced motion it is finished from the start.
+- **Peak 2: the device panel's entrance.** The one exception to the ban on entrance animation (section 10). When about a quarter of the panel is on screen (an IntersectionObserver on a wrapper that never moves), three steps play in a row: (1) the panel rises from `translateY(160px)` at >= 900px or `90px` below, and `scale(0.94)`, to its place in 0.65s with the switch knob's easing `cubic-bezier(0.34, 1.4, 0.64, 1)`, so it overshoots a few px and settles; (2) the clip in its screen goes from opacity 0.15 to 1 in 0.6s, as if the screen had just been switched on; (3) the switch's selected LED lights over 0.3s. Transform and opacity only: nothing in the layout moves, and the text is in the DOM and readable all along. It plays again only after the panel has gone off the bottom of the screen (the reader scrolled back above it) and comes back in; returning to it from below shows it finished. With reduced motion it is finished from the start.
 - **Peak 3: the end of the page.**
   - **Experience opens role by role (section 8).** At >= 900px the section pins, centred in the space under the desktop capsule (from its measured height, never higher than 124px), and each role gets 40svh of scroll; the role whose step is reached opens and the one before closes. The list keeps the height of its longest role, so nothing below it moves. While a nav tap carries the page, the open role stays as it is and catches up on landing. A click always wins over the pin: clicking any row while pinned switches to manual at once. In the same frame the pin lets go, its scroll space goes, the clicked row opens or closes, and the page scrolls so the clicked title stays where it was on screen (within 1px). In manual, rows open and close instantly on click, several at a time, with no scrolling. The pin comes back only after the section has left the screen completely: the open role is then the one that matches the scroll position, and if the reader is below the section the page scrolls by what the section grew, so nothing on screen moves. Below 900px nothing pins and nothing opens by itself: it is the click accordion of section 8.
   - **Experience waves (>= 900px):** the four bands of the Experience contour (section 6.7) drift up and left from the moment the section enters the screen to the end of its pin, with the hero's ease-out (`1 - (1 - p)²`): top band still, then (-24, -30), (-48, -60) and (-80, -100) px at the end. Driven from one scroll read per frame. Frozen in manual mode, still with reduced motion, not rendered on phones or when a short desktop falls back to the accordion.
@@ -277,8 +285,9 @@ The page has three peaks. The hero is the main one; the other two are smaller an
 - **Nav ball (section 5):** a `transform` transition with `cubic-bezier(.34, Y, .64, 1)`: it never moves backwards first, and bounces on arrival by about the same 10–14px on a phone at any distance. Y depends on the sockets travelled: 1.78 for 1, 1.56 for 2, 1.43 for 3, 1.37 for 4. The duration depends on the distance too: 0.35s plus 0.1s per socket (1 socket 0.45s, 4 sockets 0.75s).
 - **Nav icons:** the active icon fades to white over 0.25s with a `transition-delay` equal to that roll's duration, so it changes after the ball arrives. The icon of the socket the ball left goes grey at once. With reduced motion the colour changes at once.
 - **LED ping:** `animate-ping` on the status pill LED (section 6.2) and on the timeline's rail LED, and the bob of the Experience scroll hint (peak 3), are the only looping animations allowed. The switch LEDs stay still.
-- No entrance fades or slide-ups (the device panel's entrance, peak 2, is the one exception), no scroll cues (the Experience scroll hint, peak 3, is the one exception), no other looping animation.
-- `prefers-reduced-motion: reduce`: everything static, transitions off, including the contour, the Hero text, the mouse follow, the device panel's entrance (shown finished), the footer waves and Lenis. Experience is the click accordion.
+- **Project clip (section 6.4):** the one looping video. It plays only while on screen and the reader can pause it on the screen itself; with reduced motion it waits on its poster. The play or pause glyph fades in and out over 0.9s.
+- No entrance fades or slide-ups (the device panel's entrance, peak 2, is the one exception), no scroll cues (the Experience scroll hint, peak 3, is the one exception), no other looping animation (the project clip is the one exception).
+- `prefers-reduced-motion: reduce`: everything static, transitions off, including the contour, the Hero text, the mouse follow, the device panel's entrance (shown finished), the project clip (poster only until the reader presses Play), the footer waves and Lenis. Experience is the click accordion.
 
 ## 8. Sections not in the mockup yet (apply the same rules)
 
@@ -317,12 +326,12 @@ The theme switch's knob gradient and its lit white sun in the dark theme (sectio
 
 1. At 390px, does the first screen show the contour band, name, role, claim and both keys with little or no scrolling?
 2. Is any text sitting inside a box that is not a key, the device panel, the screen, a well, the Skills tray or the nav capsule?
-3. Is the accent used anywhere outside the five allowed places?
+3. Is the accent used anywhere outside the four allowed places?
 4. Does the name overlap the contour at any width from 900 to 1440?
 5. Do keys press in (inset) on `:active` and show a focus ring on keyboard focus?
 6. Is the switch centred, keyboard operable, and announced as a radio group?
 7. No horizontal overflow at 360 / 390 / 768 / 1024 / 1440; report the page height at 390.
-8. With reduced motion on, does nothing move?
+8. With reduced motion on, does nothing move (the project clip shows its poster)?
 9. `npm run lint` and `npm run build` pass.
 10. Checked in both themes: every question above, the contrast in section 2, and no flash of the other theme on load.
 11. Checked on both `/` and `/th/`: every question above, Thai lines wrapping cleanly at 360 and 390, and no hydration warning on either page.

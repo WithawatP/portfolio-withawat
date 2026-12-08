@@ -25,6 +25,7 @@ The redesign was built on `redesign-v2`, now merged into `main`. The v2 phases (
 | D1 | Light and dark theme (see D1 and L1) | Done, merged into `main` (PR #6, `aa7de3d`) |
 | L1 | Thai and English, `/` and `/th/` (see D1 and L1) | Done, merged into `main` (PR #7, `850cd1d`) after two rounds of the owner's copy review |
 | H1 | Experience scroll hint: a faint bobbing arrow while the section is pinned (see H1) | Approved by the owner after one change (bigger, two chevrons); committed on branch `experience-scroll-hint`, not merged |
+| F2 | Featured projects: manydokk and Atelier De Flora in one device panel, project keys, a looping clip in the screen instead of the Swiper gallery (see F2) | Built and committed on branch `two-projects`, not pushed; the Thai copy of manydokk and the new ui strings wait for the owner's review |
 
 ## Deployed
 
@@ -88,6 +89,16 @@ Two features, planned with the owner on 2026-11-06, both merged into `main`: D1 
 - Merged by the owner on 2026-11-07 (PR #7, `850cd1d`). Not confirmed in this record: a check on a real iPhone.
 - Later, if wanted: a Thai CV (the CV link stays the English PDF on `/th/`).
 
+## F2: Featured projects, two projects (branch `two-projects`)
+
+- **Why:** the owner asked (2026-12-08) for a second project, manydokk, shown first, and for short looping clips instead of still screenshots in both projects.
+- **Mockup:** `docs/mockup/projects-two.html` with screenshots `projects-two-*.png`, approved by the owner with these decisions: plural labels ("Featured projects", nav "Projects" on both navs, Hero "View projects"); manydokk Test side 188 "end-to-end tests run in full before every merge" with the blocks Real devices / Before every merge / Live site; links Live demo and Code; Swiper removed from the dependencies; no pause key under the screen: the screen itself is the play and pause button, with a glyph only for a moment (design.md 6.4); the "Featured projects" heading stays and the extra height is accepted.
+- **Data:** `featuredProject` became `projects` (manydokk, then Atelier De Flora). Every project has `id`, `name`, `context`, `summary`, `facts`, `links`, `buildTitle`, `buildRows`, `techLine` and `testing` (`title`, `count`, `countCaption`, `notes[]` of `tag` and `short`). Atelier's `requestCount`, `requestCaption` and `bugs` were renamed `count`, `countCaption` and `notes`, wording unchanged; its unshown fields stay. `ui.featured.gallery` (the alt texts) is gone; `ui.featured.projectsLabel` and `ui.featured.clip` (pause, play, one description per project) are new. `llms.txt` lists both projects.
+- **As built:** `FeaturedProject.jsx` (project keys as a radio group, every project's heading and side in one grid cell each, heading levels h2 eyebrow / h3 project name / h4 view title), `ui/ProjectClip.jsx` (the screen button, IntersectionObserver at 25%, reduced motion, glyph), five icons in `Icon.jsx` (clipboard, cloudUp, pause, pen, play), the glyph keyframes in `index.css` and the entrance step 2 on `.device-clip`. Clips in `src/assets/clips/` (1200x750; manydokk 294 kB WebM / 262 kB MP4, Atelier 808 kB / 980 kB; posters 26 / 43 kB). `swiper` and the three `atelier-*.webp` screenshots are removed.
+- **The reader's pause holds** across projects and scrolling (WCAG 2.2.2: a looping clip must be stoppable). The label changes between "Pause clip" and "Play clip"; `aria-pressed` is left out, because a toggle whose label changes with its state reads wrongly with it (WAI-ARIA APG button pattern). Owner to confirm.
+- **Measured** on the production build: overflow 0 at 360/390/768/1024/1440 on `/` and `/th/` in both themes; page height at 390 is 4043px on `/` (was 3950) and 3988px on `/th/` (was 3894); the section keeps one height across the four project/side states; no console errors or hydration warnings; clips load nothing before the first play, play at 25% on screen, pause off screen and when scrolled past, hold a reader's pause, and with reduced motion stay on the poster until Play. Lint and build pass.
+- **Thai:** waiting for the owner. Until then `/th/` shows manydokk and the new ui strings in English (`portfolio.th.js` takes them from `portfolio.js`).
+
 ## H1: Experience scroll hint (branch `experience-scroll-hint`)
 
 - **Why:** the owner asked (2026-11-08) for a faint bouncing arrow at the bottom while Experience is pinned, so new readers know that scrolling opens the next role. design.md banned scroll cues and other looping animation; sections 7 and 10 now list this as the one exception.
@@ -138,9 +149,9 @@ Carry over:
 
 ## Locked decisions (still valid from v2)
 
-- Mobile bottom nav link names are Home, Project, Work, Skills, Contact (as `aria-label`s since the nav became icon-only in R5). Scroll-spy with the navigation lock stays. (Its shape changed in R5: see the v3 decisions.)
+- Mobile bottom nav link names are Home, Projects, Work, Skills, Contact (Projects since F2) (as `aria-label`s since the nav became icon-only in R5). Scroll-spy with the navigation lock stays. (Its shape changed in R5: see the v3 decisions.)
 - Experience timeline: the whole row toggles, latest role open by default. Since R6: single open on phones and as the fallback accordion; pinned and click-to-manual on desktops (see the R6 decisions).
-- Swiper config is not to be touched (coverflow, no loop, no autoplay, no lightbox).
+- The Swiper gallery was replaced in F2 by one looping clip per project (design.md 6.4); the clip rules are not to be changed unless asked.
 - No personal photo.
 - Content in `portfolio.js` (owner-supplied facts only): Shift Manager 3 bullets, Versatile Haus 2 bullets, IT Support 2 bullets; no PHP/MySQL; "Responsive Testing" naming.
 - Test side content: manual API testing in Postman, one collection with Auth and Products folders (14 requests); bug 1 userId in the URL exposed other users' data, fixed by reading it from the JWT; bug 2 token expired after 15 minutes and broke plain fetch calls, fixed with an axios refresh-token interceptor.
@@ -160,7 +171,7 @@ Carry over:
 - Hero keys use 14px side padding below 900px, not 26px, so "Download CV" stays on one line in the 2-column grid.
 - Featured project shows the short copy the owner approved: `buildRows`, `techLine`, `testing.requestCaption`, `testing.bugs[].tag` and `.short`. The Admin and Customer-facing lines are condensed from `contributions`. `type`, `contributions`, `stack`, `method`, `folders`, `cause`, `requestLabel` and `bugsTitle` are no longer shown; the data stays in `portfolio.js`.
 - The summary comes from `portfolio.js` ("A full-stack storefront..."), not the mockup's wording.
-- Gallery captions and "Screens captured from the deployed demo." are removed; alt text stays.
+- Gallery captions and "Screens captured from the deployed demo." are removed; alt text stays. (The gallery itself is gone since F2.)
 - The gallery screen is `aspect-ratio: 16 / 10` instead of a fixed height, and slides are 88% wide at every width (design.md 6.4). Swiper props are unchanged.
 - Gallery dots are driven by `onSlideChange` state, so the Pagination module is not added.
 - Build and Test swap instantly: design.md section 7 lists no fade for them.
@@ -211,7 +222,8 @@ Five test rounds with the owner on a desktop and a real iPhone. design.md sectio
 
 ## Needs from owner
 
-- Screenshots for the gallery if they change; bug screenshots if any.
+- New exports of the clips if they change (`D:\Coding\portfolio-videos\out\web\`, copied into `src/assets/clips/`); bug screenshots if any.
+- Review of the Thai draft for manydokk and the new ui strings (F2).
 
 ## Optional (not scheduled)
 
