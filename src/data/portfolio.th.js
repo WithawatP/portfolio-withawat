@@ -200,9 +200,9 @@ export const ui = {
 
 // <head> of /th/ (scripts/prerender.mjs).
 export const meta = {
-  title: 'วิทวัส ภิระบรรณ์ — Software Developer & QA',
+  title: 'วิทวัส ภิระบรรณ์ — QA & Software Developer',
   description:
-    'Withawat Phiraban junior software developer และ QA / software tester สร้างเว็บแอปด้วย MERN และทดสอบเองทั้งด้วยมือ ใน Postman และบนหลายเบราว์เซอร์',
+    'Withawat Phiraban QA / software tester และ junior software developer สร้างเว็บแอปด้วย MERN และทดสอบเองทั้งด้วยมือ ใน Postman และบนหลายเบราว์เซอร์',
   ogDescription:
-    'junior software developer และ QA / software tester สร้างเว็บแอปด้วย MERN และทดสอบเองทั้งด้วยมือ ใน Postman และบนหลายเบราว์เซอร์',
+    'QA / software tester และ junior software developer สร้างเว็บแอปด้วย MERN และทดสอบเองทั้งด้วยมือ ใน Postman และบนหลายเบราว์เซอร์',
 }

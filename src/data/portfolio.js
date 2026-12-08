@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Withawat Phiraban',
-  roles: ['Junior Software Developer', 'Quality Assurance / Software Tester'],
+  roles: ['Quality Assurance / Software Tester', 'Junior Software Developer'],
   headline:
     'I build full-stack web apps with React and Node.js, then test them across browsers, screen sizes, and the API layer.',
   bio: 'Bootcamp-trained full-stack developer with earlier work in front-end QC, graphic design, IT support, and shift management.',
@@ -16,7 +16,7 @@ export const profile = {
   githubLabel: 'github.com/WithawatP',
   linkedin: 'https://www.linkedin.com/in/withawatp',
   linkedinLabel: 'linkedin.com/in/withawatp',
-  heroRole: 'Junior Software Developer · QA Tester',
+  heroRole: 'QA Tester · Junior Software Developer',
   statusShort: 'Open to work',
   statusLong: 'Open to work · Pathum Thani and Bangkok, remote or hybrid',
   contactLine:

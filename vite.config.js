@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { experiences, featuredProject, profile, skillGroups } from "./src/data/portfolio.js";
 
-const OG_IMAGE = { path: "/og-image.png", width: 1200, height: 630, alt: "Withawat Phiraban, Junior Software Developer and QA Tester" };
+const OG_IMAGE = { path: "/og-image.png", width: 1200, height: 630, alt: "Withawat Phiraban, QA Tester and Junior Software Developer" };
 
 // The site's address from VITE_SITE_URL (.env), without a trailing slash, or null while it is empty or not
 // a public http(s) address, so a build never ships a wrong or localhost URL.

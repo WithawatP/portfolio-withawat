@@ -153,7 +153,7 @@ Carry over:
 - No chips anywhere; tech and skills are " · " separated text.
 - Hero contour artwork is final; do not redraw it.
 - Expected salary is not shown on the page; `profile.salary` stays in `portfolio.js`.
-- Hero role line is "Junior Software Developer · QA Tester" (`profile.heroRole`); `profile.roles` is unchanged.
+- Hero role line is "QA Tester · Junior Software Developer" (`profile.heroRole`, reordered 2026-12-07 to lead with QA); `profile.roles` (JSON-LD `jobTitle`) leads with QA too.
 - Hero bio and core stack are no longer shown; the data stays in `portfolio.js`.
 - Name clamp maximum is 64px, not 66px, so the name stays inside the 540px column and clear of the contour box up to 1920px (design.md section 5 allows shrinking it).
 - The page scrollbar is hidden on every page; scrolling still works.
